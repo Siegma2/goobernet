@@ -3,6 +3,7 @@
  'use strict';
  const keys=['background','main','accent','text','surface','surface2','border','muted'];
  const palettes={
+  winter:['040e20','245f87','9de9ff','f0fbff','0a1c32','102c47','397ca3','a2c8da'],
   red:['0d0607','790f1d','ff9aa6','fff4f4','17090b','240b0e','790f1d','c7848c'],
   white:['e9edf2','6a727d','24282d','15181c','ffffff','e4e8ed','6a727d','59616b'],
   uwu:['25081a','bd2f82','ff9bd5','fff0fa','43102f','611545','bd2f82','eaa4cb'],
@@ -21,7 +22,7 @@
   const theme=Object.keys(palettes).includes(value.theme)?value.theme:'custom';
   const image=value.background?.data||'';
   if(typeof image!=='string'||image.length>14*1024*1024||image&&!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(image))throw Error('The theme background must be a PNG, JPG, WebP or GIF under 10 MB.');
-  return {format:'goobernet-theme',version:1,name:name||'Imported theme',theme,colors:colorsFor('custom',value.colors),leaves:value.leaves===true,background:{data:image,mode:value.background?.mode==='tile'?'tile':'cover',darkness:Number.isFinite(value.background?.darkness)?Math.min(90,Math.max(0,value.background.darkness)):50}};
+  return {format:'goobernet-theme',version:1,name:name||'Imported theme',theme,colors:colorsFor('custom',value.colors),leaves:value.leaves===true,snow:value.snow===true,background:{data:image,mode:value.background?.mode==='tile'?'tile':'cover',darkness:Number.isFinite(value.background?.darkness)?Math.min(90,Math.max(0,value.background.darkness)):50}};
  }
  root.GooberThemeFormat={keys,palettes,validColors,colorsFor,encode,decode,parseFile};
 })(globalThis);
