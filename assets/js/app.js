@@ -144,7 +144,7 @@ Promise.all([import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js')
  const layer=document.createElement('div');layer.id='winter-snow';document.body.append(layer);
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  let enabled=localStorage.getItem('gooberWinterSnow')?localStorage.getItem('gooberWinterSnow')==='on':document.documentElement.dataset.theme==='winter';
- let collectible=null,lastSpawn=0;
+ let lastSpawn=0;
  function update(){
   if(active())days.add(dateKey());
   localStorage.setItem(key,JSON.stringify({days:[...days],flakes}));
@@ -152,23 +152,24 @@ Promise.all([import('https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js')
   if(flakes>=5)window.gooberTitleUnlock('candy_cane');
   if(days.size>=3)window.gooberTitleUnlock('aurora');
   if(days.size>=12&&flakes>=25)window.gooberTitleUnlock('santa');
-  progress.textContent='WINTER 2026 · Dec 8–Feb 28 · '+Math.min(12,days.size)+'/12 days · '+flakes+'/25 snowflakes. '+(active()?'Click the blue pixel snowflakes to collect them.':'Event ended. Earned titles stay unlocked.');
+  progress.textContent='WINTER 2026 · Dec 8–Feb 28 · '+Math.min(12,days.size)+'/12 days · '+flakes+'/25 snowflakes. '+(active()?'Click any snowflake to collect it.':'Event ended. Earned titles stay unlocked.');
   window.dispatchEvent(new CustomEvent('goober-titles-changed'));
  }
  window.gooberWinterRequirement=id=>({frostbite:' Event: Dec 8–Feb 28.',candy_cane:' '+Math.min(5,flakes)+'/5 snowflakes.',aurora:' '+Math.min(3,days.size)+'/3 days.',santa:' '+Math.min(12,days.size)+'/12 days · '+flakes+'/25 snowflakes.'}[id]||'');
  function paused(){return !enabled||document.hidden||!!document.querySelector('#player:not([hidden]),dialog[open]')}
- function spawn(){
-  if(paused()||!active()||flakes>=25||collectible||Date.now()-lastSpawn<30000)return;
-  lastSpawn=Date.now();const flake=document.createElement('button');collectible=flake;flake.type='button';flake.className='winter-collectible';flake.setAttribute('aria-label','Collect winter snowflake');flake.style.left=(8+Math.random()*78)+'%';
-  flake.onclick=()=>{if(collectible!==flake||paused()||!active())return;collectible=null;flake.remove();flakes=Math.min(25,flakes+1);update()};
-  flake.addEventListener('animationend',()=>{if(collectible===flake)collectible=null;flake.remove()});layer.append(flake);
+ function spawn(initial=false){
+  if(paused()||layer.childElementCount>=(motion.matches?3:24)||!initial&&Date.now()-lastSpawn<900)return;
+  lastSpawn=Date.now();const flake=document.createElement('button');let collected=false;flake.type='button';flake.className='winter-collectible';flake.setAttribute('aria-label','Collect winter snowflake');
+  const size=14+Math.random()*42,duration=16+Math.random()*16;
+  flake.style.cssText=`left:${3+Math.random()*90}%;--flake-size:${size}px;--snow-spin:${10+Math.random()*12}s;--snow-turn:${Math.random()*360}deg;--snow-direction:${Math.random()<.5?'normal':'reverse'};--catch-duration:${duration}s;--catch-delay:${initial?-Math.random()*duration:0}s;--flake-color:${Math.random()<.5?'#72d9ff':'#e1f8ff'}`;
+  flake.onclick=()=>{if(collected||paused())return;collected=true;flake.remove();if(active()&&flakes<25){flakes++;update()}};
+  flake.addEventListener('animationend',event=>{if(event.target===flake)flake.remove()});layer.append(flake);
  }
  function render(){
-  layer.replaceChildren();collectible=null;toggle.checked=enabled;layer.hidden=paused();
-  status.textContent=enabled?(motion.matches?'Snow is on. Reduced motion: collectible snowflakes stay still.':'Snow is on. Click blue snowflakes to collect them!'):'Snow is off. Turn it on to collect snowflakes.';
+  layer.replaceChildren();toggle.checked=enabled;layer.hidden=paused();
+  status.textContent=enabled?(motion.matches?'Snow is on. Reduced motion: snowflakes stay still and clickable.':'Snow is on. Every snowflake is clickable!'):'Snow is off. Turn it on to collect snowflakes.';
   if(paused())return;
-  if(!motion.matches)for(let i=0;i<24;i++){const flake=document.createElement('span');flake.className='winter-flake';flake.setAttribute('aria-hidden','true');flake.textContent='•';flake.style.cssText=`left:${Math.random()*100}%;--snow-duration:${14+Math.random()*14}s;--snow-delay:${-Math.random()*28}s;--snow-size:${4+Math.random()*5}px`;layer.append(flake)}
-  spawn();
+  for(let i=0;i<(motion.matches?3:18);i++)spawn(true);
  }
  window.gooberSnow={get:()=>enabled,set:value=>{enabled=Boolean(value);localStorage.setItem('gooberWinterSnow',enabled?'on':'off');render()}};
  toggle.addEventListener('change',()=>window.gooberSnow.set(toggle.checked));
