@@ -478,9 +478,10 @@ html[data-theme="custom"][data-custom-image="true"] .backdrop{background-image:l
 html[data-theme="winter"]{--theme-bg:#040e20;--theme-surface:#0a1c32;--theme-surface-2:#102c47;--theme-main:#245f87;--theme-accent:#9de9ff;--theme-text:#f0fbff;--theme-muted:#a2c8da;--theme-shadow:#020816;--theme-line:#397ca3;--theme-gradient:radial-gradient(ellipse at 15% 0%,#247a7066,transparent 55%),linear-gradient(135deg,#040e20,#102c47 60%,#392658)}
 #winter-snow{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}#winter-snow[hidden]{display:none}
 .winter-flake{position:absolute;top:-20px;color:#e1f8ff;font-size:var(--snow-size);opacity:.7;animation:winter-fall var(--snow-duration) var(--snow-delay) linear infinite;pointer-events:none}
-@keyframes winter-fall{to{transform:translate(25px,110vh)}}
-.winter-collectible{position:absolute;top:-64px;width:48px;height:48px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;animation:winter-catch 18s linear forwards;filter:drop-shadow(0 0 6px #80dfff)}
-.winter-collectible::before{content:"";display:block;width:44px;height:44px;margin:2px;background:#72d9ff;clip-path:polygon(45% 0,55% 0,55% 20%,65% 10%,72% 17%,55% 35%,55% 43%,63% 43%,82% 25%,89% 32%,78% 43%,100% 43%,100% 55%,78% 55%,89% 66%,82% 74%,63% 55%,55% 55%,55% 64%,73% 82%,65% 90%,55% 79%,55% 100%,45% 100%,45% 79%,34% 90%,27% 82%,45% 64%,45% 55%,36% 55%,18% 74%,10% 66%,21% 55%,0 55%,0 43%,21% 43%,10% 32%,18% 25%,36% 43%,45% 43%,45% 35%,27% 17%,34% 10%,45% 20%)}
+@keyframes winter-fall{from{transform:translate(0,-30px) rotate(var(--snow-turn))}to{transform:translate(25px,110vh) rotate(calc(var(--snow-turn) + 360deg))}}
+@keyframes winter-spin{from{transform:rotate(var(--snow-turn))}to{transform:rotate(calc(var(--snow-turn) + 360deg))}}
+.winter-collectible{position:absolute;top:-64px;width:max(48px,var(--flake-size));height:max(48px,var(--flake-size));padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;animation:winter-catch var(--catch-duration) var(--catch-delay) linear forwards;filter:drop-shadow(0 0 6px #80dfff)}
+.winter-collectible::before{content:"";display:block;width:var(--flake-size);height:var(--flake-size);margin:auto;background:#72d9ff;animation:winter-spin var(--snow-spin) linear infinite;animation-direction:var(--snow-direction);clip-path:polygon(45% 0,55% 0,55% 20%,65% 10%,72% 17%,55% 35%,55% 43%,63% 43%,82% 25%,89% 32%,78% 43%,100% 43%,100% 55%,78% 55%,89% 66%,82% 74%,63% 55%,55% 55%,55% 64%,73% 82%,65% 90%,55% 79%,55% 100%,45% 100%,45% 79%,34% 90%,27% 82%,45% 64%,45% 55%,36% 55%,18% 74%,10% 66%,21% 55%,0 55%,0 43%,21% 43%,10% 32%,18% 25%,36% 43%,45% 43%,45% 35%,27% 17%,34% 10%,45% 20%)}
 .winter-collectible:focus-visible{outline:3px solid white;outline-offset:4px}
 @keyframes winter-catch{from{top:-64px}to{top:105vh}}
 .creature-name.winter-name-frostbite{animation:winter-frostbite 8s linear infinite}.creature-name.winter-name-candy{animation:winter-candy 8s linear infinite}.creature-name.winter-name-aurora{animation:winter-aurora 10s linear infinite}.creature-name.winter-name-santa{animation:winter-santa 8s linear infinite}
@@ -488,6 +489,6 @@ html[data-theme="winter"]{--theme-bg:#040e20;--theme-surface:#0a1c32;--theme-sur
 @keyframes winter-candy{0%,100%{color:#ff6578}33%{color:#fff5f5}66%{color:#ff9fcf}}
 @keyframes winter-aurora{0%,100%{color:#a3ffd0}33%{color:#70e8ed}66%{color:#c9a6ff}}
 @keyframes winter-santa{0%,100%{color:#ff6175}33%{color:#ffffff}66%{color:#62dfaa}}
-@media(prefers-reduced-motion:reduce){.winter-collectible{animation:none;top:25%;}.creature-name:is(.winter-name-frostbite,.winter-name-candy,.winter-name-aurora,.winter-name-santa){animation:none!important;color:#9de9ff!important}}
+@media(prefers-reduced-motion:reduce){.winter-collectible{animation:none;top:25%;}.winter-collectible::before{animation:none;}.creature-name:is(.winter-name-frostbite,.winter-name-candy,.winter-name-aurora,.winter-name-santa){animation:none!important;color:#9de9ff!important}}
 
 :is(.chat-title-badge,.profile-card-title)[aria-label="FROSTBITE"]::before{content:"❄";display:inline-block;margin-right:5px;color:#60d3ff;text-shadow:1px 1px #122352}
