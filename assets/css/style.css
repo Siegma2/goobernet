@@ -492,3 +492,12 @@ html[data-theme="winter"]{--theme-bg:#040e20;--theme-surface:#0a1c32;--theme-sur
 @media(prefers-reduced-motion:reduce){.winter-collectible{animation:none;top:25%;}.winter-collectible::before{animation:none;}.creature-name:is(.winter-name-frostbite,.winter-name-candy,.winter-name-aurora,.winter-name-santa){animation:none!important;color:#9de9ff!important}}
 
 :is(.chat-title-badge,.profile-card-title)[aria-label="FROSTBITE"]::before{content:"❄";display:inline-block;margin-right:5px;color:#60d3ff;text-shadow:1px 1px #122352}
+
+.creature-name.winter-name-tinsel{animation:winter-tinsel 8s linear infinite}.creature-name.winter-name-gingerbread{animation:winter-gingerbread 8s linear infinite}.creature-name.winter-name-mistletoe{animation:winter-mistletoe 8s linear infinite}.creature-name.winter-name-silent{animation:winter-silent 10s linear infinite}.creature-name.winter-name-angel{animation:winter-angel 10s linear infinite}.creature-name.winter-name-joy{animation:winter-joy 8s linear infinite}
+@keyframes winter-tinsel{0%,100%{color:#dce7ef}50%{color:#ffdb78}}
+@keyframes winter-gingerbread{0%,100%{color:#e8af70}33%{color:#fff1ce}66%{color:#ce885f}}
+@keyframes winter-mistletoe{0%,100%{color:#83dda1}33%{color:#f8a4d2}66%{color:#ffffff}}
+@keyframes winter-silent{0%,100%{color:#819fd9}33%{color:#bcadf3}66%{color:#b8edff}}
+@keyframes winter-angel{0%,100%{color:#ffffff}33%{color:#bceaff}66%{color:#ffe4ab}}
+@keyframes winter-joy{0%,100%{color:#ff7786}33%{color:#ffe18b}66%{color:#7be1a1}}
+@media(prefers-reduced-motion:reduce){.creature-name:is(.winter-name-tinsel,.winter-name-gingerbread,.winter-name-mistletoe,.winter-name-silent,.winter-name-angel,.winter-name-joy){animation:none!important;color:#d6edff!important}}

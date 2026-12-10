@@ -53,6 +53,7 @@ service cloud.firestore {
         'online','idiot','reaction','yapper','architect','loving','first100',
         'pumpkin','colorful','normal','rickrolled','mystery','grass','noimage',
         'main','everything','silliest','giveaway_winner',
+        'frostbite','candy_cane','aurora','santa','tinsel','gingerbread','mistletoe','silent_night','snow_angel','christmas_joy',
         'owner_favorite','please_go_outside','trans_flag','bi_flag','love','moderately_powerful'
       ];
     }
@@ -81,7 +82,8 @@ service cloud.firestore {
           || (data.title == 'LOVE' && (owner() || hasGiftedTitle('love', 'owner')))
           || (data.title == 'BISEXUAL FLAG' && (owner() || hasGiftedTitle('bi_flag', 'owner')))
           || (data.title == 'MODERATELY POWERFUL' && ((!owner() && admin()) || hasGiftedTitle('moderately_powerful', 'admin')))
-          || !(data.title in ["THE OWNER’S FAVORITE",'PLEASE GO OUTSIDE','🏳️‍⚧️','BISEXUAL FLAG','LOVE','MODERATELY POWERFUL'])
+          || (data.title == 'CHRISTMAS JOY' && (hasGiftedTitle('christmas_joy', 'admin') || hasGiftedTitle('christmas_joy', 'owner')))
+          || !(data.title in ['CHRISTMAS JOY',"THE OWNER’S FAVORITE",'PLEASE GO OUTSIDE','🏳️‍⚧️','BISEXUAL FLAG','LOVE','MODERATELY POWERFUL'])
         )
       );
     }
